@@ -124,11 +124,10 @@ const SECRET = "Vega";
 function formatDate(date) {
 	const d = new Date(date.replace(" ", "T"));
 
-	const weekday = d.toLocaleDateString("en-US", {day: "long"});
 	const day = d.getDate();
 	const month = d.toLocaleDateString("en-US", {month: "long"});
 	
-	return weekday + " " + month + " " + day;
+	return month + " " + day;
 	
 }
 
