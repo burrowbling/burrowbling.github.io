@@ -1,0 +1,39 @@
+<style>
+
+* {
+box-sizing: border-box;
+}
+
+body {
+width: 80%;
+max-width: 600px;
+margin: auto;
+padding-top: 10%;
+}
+
+div {
+border: 1px dashed blue;
+padding: 20px;
+}
+
+div.month {
+width: 300px;
+border-radius: 50%;
+text-align: center;
+}
+
+
+a {
+text-decoration: none;
+color: black;
+}
+
+a:hover {
+color: blue;
+}
+
+p {
+
+}
+
+</style>
