@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Art I Saw In 2026 — Breakdowns</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 80%;
+  max-width: 400px;
+  margin: auto;
+  padding-top: 10%;
+  padding-bottom: 10%;
+  font-family: sans-serif;
+}
+
+div {
+  border: 1px dashed blue;
+  padding: 20px;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+/* Keep the full dataset in the DOM for JavaScript analysis without rendering it */
+#art-source-data {
+  display: none;
+}
+
+.controls {
+  border: none;
+  padding: 0 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controls label {
+  font-size: 13px;
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px dashed blue;
+  background: white;
+  color: black;
+  font-size: 14px;
+}
+
+.chart-box {
+  border: 1px dashed blue;
+  padding: 20px;
+}
+
+.chart-title {
+  border: none;
+  padding: 0 0 14px 0;
+  font-weight: bold;
+}
+
+.chart-bars {
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart-row {
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.chart-label {
+  width: 135px;
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.chart-track {
+  border: 1px dashed blue;
+  padding: 0;
+  flex-grow: 1;
+  height: 14px;
+  background: transparent;
+}
+
+.chart-fill {
+  border: none;
+  padding: 0;
+  height: 100%;
+  background-color: blue;
+  transition: width 0.3s ease;
+}
+
+.chart-value {
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.chart-summary {
+  border: none;
+  padding: 14px 0 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div>
+  The Art I Saw In 2026<br><br>
+
+  <div class="controls">
+    <label for="graph-select">Breakdown:</label>
+    <select id="graph-select">
+      <option value="month">Month</option>
+      <option value="media">Media</option>
+      <option value="year">Year</option>
+      <option value="gender">Artist Gender</option>
+    </select>
+  </div>
+
+  <div class="chart-box">
+    <div id="chart-title" class="chart-title"></div>
+    <div id="art-chart" class="chart-bars"></div>
+    <div id="chart-summary" class="chart-summary"></div>
+  </div>
+</div>
+
+<!-- Hidden source data parsed by JavaScript -->
+<div id="art-source-data" aria-hidden="true">
+  <div class="month">January</div>
+  <ol>
+    <li data-media="Essay / Nonfiction" data-gender="Male"><a href="https://harpers.org/archive/2025/11/the-goon-squad-daniel-kolitz-porn-masturbation-loneliness/">The Goon Squad</a> (2025)<br> essay on internet pleasure, Daniel Kolitz</li>
+    <li data-media="Film / TV / Video" data-gender="Male">❤️ Amarcord (1973)<br> film, dir. Federico Fellini</li>
+    <li data-media="Film / TV / Video" data-gender="Male">The Secret Agent (2025)<br> film, dir. Kleber Mendonça Filho</li>
+    <li data-media="Film / TV / Video" data-gender="Male">La Vita è Bella (1997)<br> film, dir. Roberto Benigni</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Unknown / Unspecified"><a href="https://eyes8.itch.io/saint-ex-2025">Saint-Ex 2025</a> (2026)<br> game, dev. Eyes8atelier</li>
+    <li data-media="Music" data-gender="Male"><a href="https://open.spotify.com/track/1sWYVBg7ix2WAq43J9nY7E?si=d744677d8641493b">Are You Looking Up</a> (2024)<br> song, Mk.gee</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Fantozzi (1975)<br> film, dir. Luciano Salce</li>
+    <li data-media="Music" data-gender="Male"><a href="https://open.spotify.com/track/2MTz9AjGhnRvZi4agwP6BG?si=8db17d90bd6c4416">Driver's License</a> (2026)<br> cover, David Byrne</li>
+    <li data-media="Fiction / Poetry" data-gender="Female"><a href="https://www.alaskahoffman.com/boma">Boma</a> (2025)<br> short story, Alaska Hoffman</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female"><a href="https://www.vogue.it/fotografia/gallery/the-wind-that-rushes-by-ekua-king">The Wind That Rushes (img. 3/9)</a> (2019)<br> photo, Ekua King</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">Emergent Gestures (2025)<br> ceramic and stop motion video, Brenna Bruggeman</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">Garden I and II (2025)<br> underglaze print on ceramics, Suzie Zhang</li>
+    <li data-media="Music" data-gender="Mixed / Group / Collective"><a href="https://open.spotify.com/track/49NdrUjxqnLUajnQS4KzTO?si=c52d417eee27442e">Reflections of God</a> (2024)<br> song, Jaubi</li>
+    <li data-media="Music" data-gender="Female"><a href="https://open.spotify.com/track/6DuX3rs3gHCEHMyDwC856c?si=49bea399a8aa43c2">Slow Like Honey</a> (1996)<br> song, Fiona Apple</li>
+    <li data-media="Film / TV / Video" data-gender="Unknown / Unspecified">Heated Rivalry (2025)<br> television show</li>
+    <li data-media="Architecture / Place" data-gender="Male">The Breakers (1893)<br> mansion, arch. Richard Morris Hunt</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">❤️ <a href="https://harpers.org/archive/2026/01/aliens-in-mingus-david-searcy-story/">Aliens In Mingus</a> (2025)<br> short story, David Searcy</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">Me, A Dove (2024)<br> short story, Beatriz Garcia</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">The Great Oak (1800s)<br> charcoal on beige wove paper, Auguste Allonge</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">Tangle 2 (1999)<br> charcoal on white wove paper, Amy Kaufman</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Fräulein Maria Wüsthoff (1901)<br> oil on canvas, Wilhelm Trübner</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Male"><a href="https://www.youtube.com/watch?v=9GUy2CsgsNA&list=PLiYxt9-DP_NL-ZkX6L0dEoO2gaB-lZ4-w&index=2">Our Town</a> (1989)<br> filmed recording of a stage play, written by Thornton Wilder, dir. Gregory Mosher</li>
+    <li data-media="Film / TV / Video" data-gender="Male">The Last Unicorn (1982)<br> film, dir. Arthur Rankin Jr. & Jules Bass, anim. Toru Hara</li>
+    <li data-media="Music" data-gender="Female"><a href="https://open.spotify.com/album/3l2Gi0hMjZV2uvKoWlFkoQ?si=zHi-ts7tSiOy8Y05ba5qHg">The Loneliest Time</a> (2022)<br> album, Carly Rae Jepsen</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Female">Anthropology (2025)<br> play, dir. Joan Dillenback</li>
+    <li data-media="Music" data-gender="Male"><a href="https://www.youtube.com/watch?si=HHdeN4V4FJe_rhnz&v=Nw9lFI5zj1c&feature=youtu.be">La Mamma Morta</a> (1896)<br> soprano aria from Andrea Chénier, Umberto Giordano</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Unknown / Unspecified"><a href="https://www.metmuseum.org/art/collection/search/467637">The Hunters Enter the Woods</a> (from the Unicorn Tapestries) (1495–1505)<br> wool warp, wool, silk, silver, and gilt wefts, woven in the Southern Netherlands, owned by The Metropolitan Museum</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Long Story Short (2025)<br> television show, Raphael Bob-Waksberg</li>
+    <li data-media="Music" data-gender="Male"><a href="https://www.youtube.com/watch?v=2g22bb1tTX4&vl=en">New York, New York</a> (1980)<br> song, Frank Sinatra</li>
+  </ol>
+
+  <div class="month">February</div>
+  <ol>
+    <li data-media="Fiction / Poetry" data-gender="Male">My Struggle: Book One (2009)<br> book, Karl Ove Knausgaard</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male"><a href="https://jontopielski.itch.io/1000000-shrimp">1,000,000 Shrimp</a> (2025)<br> video game, Jon Topielski</li>
+    <li data-media="Film / TV / Video" data-gender="Female"><a href="https://www.youtube.com/watch?v=U4UFAejSQFA">Love Takes Miles (Music Video)</a> (2025)<br> music video, dir. Celia Rowlson-Hall, ft. Lucas Hedges</li>
+    <li data-media="Architecture / Place" data-gender="Male">Cathedral of Santa Maria del Fiore / Duomo of Florence (1471)<br> church, arch. Brunelleschi</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Unknown / Unspecified">❤️ <a href="https://sites.elliott.computer/one-minute-park/?park=30457865">One Minute Park</a> (2021)<br> website, Elliot's Computer</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Female"><a href="https://www.inprogress.works/">Inprogress.works</a> (2026)<br> social media, Connie Liu</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Female">Proenza Schouler Fall 2026 NYFW show (2026)<br>, designed by Rachel Scott</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">The Adventures of Pinocchio (1883)<br> story, Carlo Collodi</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Adoration of the Magi (1475)<br> tempera on wood, Cosimo Rosselli</li>
+    <li data-media="Essay / Nonfiction" data-gender="Female">Demanding Pleasures (2025)<br> essay, Lydia Davis</li>
+    <li data-media="Architecture / Place" data-gender="Male">Bavinger House (1955)<br> house, arch. Bruce Goff</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Monument to the Victims of the Holocaust in Ghetto Nuovo Square in Venice, Italy (1980)<br> bronze relief sculptures, Arbit Blatas</li>
+    <li data-media="Essay / Nonfiction" data-gender="Female"><a href="https://www.newyorker.com/magazine/2026/02/09/living-in-tracy-chapmans-house">Living In Tracy Chapman's House</a> (2026)<br> personal essay, Jill Lepore</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">❤️ Pet Milk (1984)<br> short story, Stuart Dybek</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Male">Bruce Goff lecture</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">❤️ Cosiendo la vela (1896)<br> oil on canvas, Joaquín Sorolla</li>
+  </ol>
+
+  <div class="month">March</div>
+  <ol>
+    <li data-media="Architecture / Place" data-gender="Male">❤️ Marino Marini Museum (1988)<br> museum, arch. Bruno Sacchi</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">La Fiorella (1928)<br> oil on wood, Marino Marini</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Love Actually (2003)<br> film, dir. Richard Curtis</li>
+    <li data-media="Film / TV / Video" data-gender="Female">The Games (2007)<br> short film, dir. Hilary Powell</li>
+    <li data-media="Film / TV / Video" data-gender="Female">Three Goodbyes (2025)<br> film, dir. Isabela Coixet</li>
+    <li data-media="Music" data-gender="Female"><a href="https://open.spotify.com/track/0YMFcrMtBowDdD5bPz0cgy?si=18242e8d845a4072">Talkin' Bout a Revolution</a> (1988)<br> song, Tracy Chapman</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">White Teeth (2000)<br> book, Zadie Smith</li>
+    <li data-media="Architecture / Place" data-gender="Male">Loggia del Pesce (1569)<br> loggia, arch. Giorgio Vasari</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Ghost Elephants (2026)<br> film, dir. Werner Herzog</li>
+    <li data-media="Film / TV / Video" data-gender="Male">The Unforgiven (1960)<br> film, dir. John Huston</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Room of Mirrors (1632)<br> fresco, Luca Giordano</li>
+    <li data-media="Architecture / Place" data-gender="Male">Piagentina Apartments (1964)<br> apartments, arch. Leonardo Savioli</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">Backbone (2011)<br> short story, David Foster Wallace, read by Adam Levin</li>
+    <li data-media="Music" data-gender="Non-binary / Genderqueer">U (2026)<br> album, underscores</li>
+    <li data-media="Architecture / Place" data-gender="Unknown / Unspecified">Corsini Palace (17th–18th c.)<br></li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Unknown / Unspecified">Bl8d vol. 1 and 2 (2022/23)<br> artbook</li>
+  </ol>
+
+  <div class="month">April</div>
+  <ol>
+    <li data-media="Film / TV / Video" data-gender="Unknown / Unspecified"><a href="https://www.labiennale.org/en/cinema/2025/out-competition/orfeo">Orfeo</a> (2025)<br></li>
+    <li data-media="Film / TV / Video" data-gender="Male">The Drama (2026)<br> film, dir. Kristoffer Borgli</li>
+    <li data-media="Music" data-gender="Male"><a href="https://en.wikipedia.org/wiki/Come_On,_Let%27s_Go">Come On, Let's Go</a> (1958)<br> song, Ritchie Valens</li>
+    <li data-media="Architecture / Place" data-gender="Unknown / Unspecified">Church in Bologna I forgot the name of (Medieval)<br></li>
+    <li data-media="Music" data-gender="Female">This Music May Contain Hope (2026)<br> album, RAYE</li>
+    <li data-media="Film / TV / Video" data-gender="Male"><a href="https://en.wikipedia.org/wiki/Porco_Rosso">Porco Rosso</a> (1992)<br> film, dir. Hayao Miyazaki</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male">Another London (2026)<br> essay, Hari Kunzru</li>
+    <li data-media="Music" data-gender="Unknown / Unspecified">Fanfare for Naran Ratan (2015)<br> song, Naran Ratan</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Mixed / Group / Collective">Milan Design Week 2026 (as a whole)</li>
+    <li data-media="Architecture / Place" data-gender="Unknown / Unspecified">Hal-Tarxien Prehistoric Temples (~8,000–1,000 BCE)<br> ruins, ancient Maltese peoples</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">12 Horses – Hommage to Jannis Kounellis (2018)<br> oil on canvas, Lara Nickel</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Untitled (2018)<br> miniature Sistine Chapel, Maurizio Cattelan</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">The Persistence of Memory (1931)<br> oil on canvas, Salvador Dalí</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male">Child's Play (2026)<br> essay, Sam Kriss</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Unknown / Unspecified"><a href="https://www.uffizi.it/en/artworks/niobe-with-her-younger-daughter">Niobe statues</a> (Roman antiquity)<br>, Uffizi Gallery</li>
+  </ol>
+
+  <div class="month">May</div>
+  <ol>
+    <li data-media="Film / TV / Video" data-gender="Male">Eyes Wide Shut (1999)<br> film, dir. Stanley Kubrick</li>
+    <li data-media="Music" data-gender="Male"><a href="https://en.wikipedia.org/wiki/Carmen">Carmen</a> (1875)<br> opera</li>
+    <li data-media="Music" data-gender="Male"><a href="https://open.spotify.com/track/35tzxthMBglBMjmZ7Fn1hj?si=7230e89c51e248e">Gloria</a> (1979)<br> song, Umberto Tozzi</li>
+    <li data-media="Film / TV / Video" data-gender="Male"><a href="https://www.youtube.com/watch?v=0yM3uxZjdfo">Lunch</a> (1992)<br> stop motion animation, Jan Švankmajer</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male"><a href="https://goodboyprojects.net/">Good Boy Projects</a> website, Matthew Flores</li>
+    <li data-media="Film / TV / Video" data-gender="Unknown / Unspecified">Train Dreams (2025)<br> film</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Broadcast News (1987)<br> film, dir. James L. Brooks</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">A River Runs Through It (1976)<br> story, Norman Maclean</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">The Fall (1956)<br> novel, Albert Camus</li>
+    <li data-media="Film / TV / Video" data-gender="Female">Hamnet (2025)<br> film, dir. Chloé Zhao</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Raising Arizona (1987)<br> film, dir. the Coen Brothers</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Mixed / Group / Collective"><a href="https://grimgrains.com/site/home.html">Grimgrains</a> website, <a href="http://kokorobot.ca/">Rek Bell</a> and <a href="http://xxiivv.com/">Devine Lu Linvega</a></li>
+    <li data-media="Film / TV / Video" data-gender="Male">I Love Boosters (2026)<br> film, dir. Boots Riley</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">Divine Secrets of the Ya-Ya Sisterhood (1996)<br> novel, Rebecca Wells</li>
+    <li data-media="Music" data-gender="Male">Guaglione (1956)<br> song, Giuseppe Fanciulli, sung by Connie Francis</li>
+  </ol>
+
+  <div class="month">June</div>
+  <ol>
+    <li data-media="Music" data-gender="Non-binary / Genderqueer">Magic I Want U (2025)<br> song, Jane Remover</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Jacques Cousteau documentary</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Pyramidian (1987)<br> sculpture, Mark di Suvero</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Untitled (1972)<br> sculpture, David von Schlegell</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Widow's Bay (2026)<br> television show, dir. Hiro Murai</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Ruth Gleaning (1850)<br> marble sculpture, Randolph Rogers</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Cider (1864)<br> oil on paper, Pierre Puvis de Chavannes</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Moonrise Kingdom (2012)<br> film, dir. Wes Anderson</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Kinds of Kindness (2023)<br> film, dir. Yorgos Lanthimos</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">When One Has Lived a Long Time Alone (1990)<br> poem, Galway Kinnell</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Non-binary / Genderqueer">Do It (2026)<br> choreography, underscores</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Female">Are.na Pairing Service (2026)<br> digital matchmaking service, Laurel Schwulst</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male"><a href="https://harpers.org/archive/2026/06/hard-rain-weather-modification-wyatt-williams/">Hard Rain</a> (2026)<br> essay, Wyatt Williams</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Unknown / Unspecified">Huner Francis (2026)<br> website, unknown</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male"><a href="https://moultano.wordpress.com/2026/06/19/where-to-find-the-colors-your-screen-cant-show-you/">Where To Find The Colors Your Screen Can't Show You</a> (2026)<br> essay, Ryan Moulton</li>
+  </ol>
+
+  <div class="month">July</div>
+  <ol>
+    <li data-media="Film / TV / Video" data-gender="Male">Lost Highway (1997)<br> film, dir. David Lynch</li>
+    <li data-media="Film / TV / Video" data-gender="Male">A Boy Named Charlie Brown (1969)<br> animated film</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">Alias Grace (1996)<br> novel, Margaret Atwood</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male"><a href="https://reubenson.com/">reubenson.com</a> (2023–ongoing)<br> website, Reuben Son</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male">❤️ <a href="https://post.elliott.computer/">post.elliott.computer</a> (2026?)<br> website, Elliot Cost</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">One Hundred Years of Solitude (1967)<br> novel, Gabriel García Márquez</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male"><a href="https://www.johnsavesenergy.com/ground-beef-vs-beyond-beef">Beyond Burger vs. Ground Beef Patties</a> (2021)<br> article, John Loveless (JohnSavesEnergy)</li>
+    <li data-media="Music" data-gender="Male">The Lord (2024)<br> 7-song live music, Paul Simon</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male">Folk Computer (2023–ongoing)<br> novel tangible computer, Omar Rizwan and Andrés Cuervo</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Female">Moonstone Lamp (2026)<br> magnetized plastic lamp, Kelin Carolyn Zhang</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Female">❤️ Her Project (2026)<br> contemporary dance, Sung Im Her group</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Lovers (1909)<br> drawing, Egon Schiele</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">The Jewish Wedding (1875)<br> oil on canvas, Renoir</li>
+    <li data-media="Music" data-gender="Female">Card Declined (2026)<br> song, Charli XCX</li>
+    <li data-media="Music" data-gender="Mixed / Group / Collective"><a href="https://open.spotify.com/album/06G06OL909oEZdjS1pGLEm?si=lrrKF3EvQIabxXIsqEgzYw">Themes For Dreams</a> (2026)<br> album, Resavoir</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male">Anti-Capitalist Multivitamins (2026)<br> multivitamin gummies, Greg Hochmut</li>
+    <li data-media="Film / TV / Video" data-gender="Female">❤️ Mary Oliver: Saved By The Beauty Of The World (2026)<br> documentary, dir. Sasha Waters</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">The Journey (1986)<br> poem, Mary Oliver</li>
+    <li data-media="Music" data-gender="Mixed / Group / Collective"><a href="https://open.spotify.com/track/0LN5gIsS5tQSmRzQrHSaTR?si=42cf99ce4aeb4569">Eminence Front</a> (1982)<br> song, The Who</li>
+    <li data-media="Music" data-gender="Male"><a href="https://open.spotify.com/track/1zW2csx1vVJrKfvDrFQNVt?si=e5e49ae398b04ae5">Jump In The Line</a> (1961)<br> song, Harry Belafonte</li>
+    <li data-media="Music" data-gender="Female"><a href="https://open.spotify.com/track/3cWQRSutAjP6PY3kPzgi2b?si=685070e413474f85">Rock Music</a> (2026)<br> song, Charli XCX</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Rose of Nevada (2026)<br> film, dir. Mark Jenkin</li>
+    <li data-media="Film / TV / Video" data-gender="Female">Eleanor the Great (2025)<br> film, dir. Scarlett Johansson</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Jujutsu Kaisen (2019–2023)<br> television series</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Unknown / Unspecified">Named Color Dither (2025)<br> digital tool, potch.me</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Mixed / Group / Collective">Future Euro Banknote Proposals (2026)<br> designs, The European Union</li>
+    <li data-media="Essay / Nonfiction" data-gender="Female">That Crafty Feeling (2008)<br> lecture, Zadie Smith</li>
+  </ol>
+
+  <div class="month">August</div>
+  <ol>
+    <li data-media="Performance / Theater / Dance" data-gender="Female">❤️ 28 Short Lectures (2013)<br> presentation, Mary Ruefle</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Male">Brick Pencil (1962)<br> brick taped to pencil, Doug Engelbart</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Parasite (2019)<br> film, dir. Bong Joon Ho</li>
+    <li data-media="Film / TV / Video" data-gender="Female">The Kidnapping of Arabella (2026)<br> film, dir. Carolina Cavalli</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Female">Real Estate (2026)<br> play, Isa Spector</li>
+    <li data-media="Film / TV / Video" data-gender="Male">❤️ Princess Mononoke (1997)<br> animated film, dir. Hayao Miyazaki</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Pavarotti (2011)<br> documentary, dir. Ron Howard</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">The Things We Never Say (2026)<br> novel, Elizabeth Strout</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Female">Your Amanda Online (2026)<br> website, Amanda Scholz</li>
+    <li data-media="Music" data-gender="Female">Music, Fashion, Film (2026)<br> album, Charli XCX</li>
+    <li data-media="Fiction / Poetry" data-gender="Mixed / Group / Collective">Galway Kinnell & Sharon Olds poetry recording (1996)<br></li>
+    <li data-media="Essay / Nonfiction" data-gender="Unknown / Unspecified">Recipes for Food (2019)<br> online cookbook</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">If I Were poem, Mary Oliver</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Frog Stories Around Nuclear Power Plant (2025)<br> oil on canvas, Akira Ikezoe</li>
+    <li data-media="Performance / Theater / Dance" data-gender="Male">End of Days (2026)<br> performance, Nile Harris with Dyer Rhoads</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">The Stone (2019)<br> short story, Louise Erdrich</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">In the Crowd (1931)<br> lithograph, Mabel Dwight</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Evening (1870)<br> oil on canvas, Winslow Homer</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">Clam (2002)<br> poem, Mary Oliver</li>
+    <li data-media="Fiction / Poetry" data-gender="Female"><a href="https://www.newyorker.com/magazine/2016/01/11/1-equals-1">1=1</a> (2016)<br> short story, Anne Carson</li>
+    <li data-media="Music" data-gender="Male">Mr. Morale & The Big Steppers (2022)<br> album, Kendrick Lamar</li>
+    <li data-media="Film / TV / Video" data-gender="Female"><a href="https://en.wikipedia.org/wiki/Anatomy_of_a_Fall">Anatomy of a Fall</a> (2023)<br></li>
+    <li data-media="Performance / Theater / Dance" data-gender="Mixed / Group / Collective">❤️ MARINA (2026)<br> play, conceived by Julio Torres and Martine Gutiérrez</li>
+  </ol>
+
+  <div class="month">September</div>
+  <ol>
+    <li data-media="Film / TV / Video" data-gender="Non-binary / Genderqueer">Teenage Sex & Death at Camp Miasma (2026)<br> film, dir. Jane Schoenbrun</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male"><a href="https://jude-doyle.ghost.io/notes-teenage-sex-and-death-at-camp-miasma-jane-schoenbrun-2026/">Notes On Camp</a> (2026)<br> movie review, Jude Doyle</li>
+    <li data-media="Film / TV / Video" data-gender="Unknown / Unspecified">Adults (2025)<br> television show on FX</li>
+    <li data-media="Film / TV / Video" data-gender="Male"><a href="https://en.wikipedia.org/wiki/Blade_Runner">Blade Runner</a> (1982)<br> film, dir. Ridley Scott</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">❤️❤️ 20 Sculptures In One Hour (2009)<br> short story, Lydia Davis</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">The Sirens of Titan (1969)<br> novel, Kurt Vonnegut</li>
+    <li data-media="Film / TV / Video" data-gender="Female">Twilight (2008)<br> film, dir. Catherine Hardwicke</li>
+    <li data-media="Essay / Nonfiction" data-gender="Mixed / Group / Collective"><a href="https://eamesfoundation.org/work/powers-of-ten-and-the-relative-size-of-things-in-the-universe/">Powers of Ten</a> (1968)<br> essay, Charles & Ray Eames</li>
+    <li data-media="Music" data-gender="Female">Day & Night (2026)<br> album, Carly Rae Jepsen</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Twin Peaks (1990)<br> television show, David Lynch</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Unknown / Unspecified">Wooden stool I found</li>
+    <li data-media="Music" data-gender="Unknown / Unspecified">Denim Concert (2026)<br> concert, Denim</li>
+  </ol>
+
+  <div class="month">October</div>
+  <ol>
+    <li data-media="Music" data-gender="Mixed / Group / Collective">Love Deluxe (1992)<br> album, Sade</li>
+    <li data-media="Film / TV / Video" data-gender="Unknown / Unspecified">Bad Shabbos (2025)<br> film</li>
+    <li data-media="Essay / Nonfiction" data-gender="Female">Silkworms (2026)<br> memoir excerpt, Long Ling, trans. Jonathan Flint</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male">We Ate Them (2026)<br> essay, David Treuer</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">The Washing Machine (2026)<br> short story, Elvira Navarro</li>
+    <li data-media="Fiction / Poetry" data-gender="Male">Paper Lantern (1995)<br> short story, Stuart Dybek, read by ZZ Packer</li>
+    <li data-media="Music" data-gender="Female">you seem pretty sad for a girl so in love (2026)<br> album, Olivia Rodrigo</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male"><a href="https://www.ecoliteracy.org/article/wendell-berry-pleasures-eating">The Pleasures Of Eating</a> (1989)<br> essay, Wendell Berry</li>
+    <li data-media="Film / TV / Video" data-gender="Mixed / Group / Collective">Project Hail Mary (2026)<br> film, dir. Phil Lord and Christopher Miller</li>
+    <li data-media="Film / TV / Video" data-gender="Male">You Can See Everything (2026)<br> documentary, dir. Nathan Fielder & Lance Oppenheim</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Steel Magnolias (1989)<br> film</li>
+    <li data-media="Music" data-gender="Male">Satan (2026)<br> song, Andy Shauf</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">Gourd, Girl, it was heavy (2026)<br> lithograph, Plum Sanico</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">New Year's Day (2026)<br> linocut, Reiko Garfias</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Female">Tabletop (2026)<br> photo lithography, Natalia Engdahl</li>
+  </ol>
+
+  <div class="month">November</div>
+  <ol>
+    <li data-media="Essay / Nonfiction" data-gender="Female">All About Love (1998)<br> nonfiction, bell hooks</li>
+    <li data-media="Essay / Nonfiction" data-gender="Male">The World Is a Room With a Piano Waiting to Be Played (2026)<br> essay, Roger Rosenblatt</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Fjord (2026)<br> film, dir. Christian Mungiu</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">Amanda's Daily Poetry Collective (2026)<br> daily poetry collective, Amanda Scholz</li>
+    <li data-media="Music" data-gender="Male"><a href="https://en.wikipedia.org/wiki/The_Revolution_Will_Not_Be_Televised">The Revolution Will Not Be Televised</a> (1971)<br> song</li>
+    <li data-media="Fiction / Poetry" data-gender="Female">The Country Bunny (2026)<br> short story, Madeline ffitch</li>
+    <li data-media="Digital / Interactive / Design" data-gender="Mixed / Group / Collective">My Girlfriend Is An Artist (2026)<br> website, Kristoffer Tjalve and Ana Santl Andersen</li>
+    <li data-media="Visual Art (Photo / Print / Painting / Sculpture / Craft)" data-gender="Male">Frog Legs (2002)<br> sculpture, Mark di Suvero</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Casino Royale (2005)<br> film</li>
+    <li data-media="Essay / Nonfiction" data-gender="Female">The Wreck Of Time (1998)<br> essay, Annie Dillard</li>
+    <li data-media="Film / TV / Video" data-gender="Male"><a href="https://en.wikipedia.org/wiki/The_Worst_Person_in_the_World">The Worst Person in the World</a> (2021)<br> film, dir. Joachim Trier</li>
+    <li data-media="Film / TV / Video" data-gender="Male">Call Me by Your Name (2017)<br> film, dir. Luca Guadagnino</li>
+  </ol>
+</div>
+
+<script>
+const sourceContainer = document.getElementById('art-source-data');
+const monthEls = sourceContainer.querySelectorAll('.month');
+const selectEl = document.getElementById('graph-select');
+const titleEl = document.getElementById('chart-title');
+const chartEl = document.getElementById('art-chart');
+const summaryEl = document.getElementById('chart-summary');
+
+const YEAR_BUCKETS = [
+  '2026',
+  '2015-2025',
+  '2000-2015',
+  '1980-2000',
+  '1950-1980',
+  '1800-1950',
+  '1500-1800',
+  'pre-1500'
+];
+
+const MEDIA_ORDER = [
+  'Film / TV / Video',
+  'Visual Art (Photo / Print / Painting / Sculpture / Craft)',
+  'Music',
+  'Fiction / Poetry',
+  'Digital / Interactive / Design',
+  'Essay / Nonfiction',
+  'Performance / Theater / Dance',
+  'Architecture / Place'
+];
+
+const GENDER_ORDER = [
+  'Male',
+  'Female',
+  'Mixed / Group / Collective',
+  'Non-binary / Genderqueer',
+  'Unknown / Unspecified'
+];
+
+function classifyYearBracket(text) {
+  const match = text.match(/\(([^)]+)\)/);
+  if (!match) return null;
+  const raw = match[1].trim();
+
+  if (/BCE|antiquity|prehistoric/i.test(raw)) return 'pre-1500';
+  if (/17th–18th|c\./i.test(raw)) return '1500-1800';
+  if (/1800s/i.test(raw)) return '1800-1950';
+
+  const yearMatch = raw.match(/(\d{4})/);
+  if (!yearMatch) return null;
+  const y = parseInt(yearMatch[1], 10);
+
+  if (y === 2026) return '2026';
+  if (y >= 2015 && y <= 2025) return '2015-2025';
+  if (y >= 2000 && y <= 2014) return '2000-2015';
+  if (y >= 1980 && y <= 1999) return '1980-2000';
+  if (y >= 1950 && y <= 1979) return '1950-1980';
+  if (y >= 1800 && y <= 1949) return '1800-1950';
+  if (y >= 1500 && y <= 1799) return '1500-1800';
+  return 'pre-1500';
+}
+
+const monthlyRecords = [];
+const allItems = [];
+
+monthEls.forEach((mEl) => {
+  const monthName = mEl.textContent.trim();
+  const olEl = mEl.nextElementSibling;
+  const lis = olEl && olEl.tagName === 'OL' ? Array.from(olEl.querySelectorAll('li')) : [];
+
+  lis.forEach((li) => {
+    const text = li.textContent.replace(/\s+/g, ' ').trim();
+    const media = li.getAttribute('data-media') || 'Unknown / Unspecified';
+    const gender = li.getAttribute('data-gender') || 'Unknown / Unspecified';
+    const yearBucket = classifyYearBracket(text);
+
+    allItems.push({ month: monthName, text, media, gender, yearBucket });
+  });
+
+  monthlyRecords.push({
+    month: monthName,
+    shortMonth: monthName.slice(0, 3),
+    total: lis.length
+  });
+});
+
+function buildDataset(mode) {
+  if (mode === 'month') {
+    return {
+      title: 'Artworks by Month',
+      rows: monthlyRecords.map((m) => ({
+        label: m.shortMonth,
+        fullLabel: m.month,
+        value: m.total
+      })),
+      summary: () => {
+        const avg = (allItems.length / monthlyRecords.length).toFixed(1);
+        return `Total: ${allItems.length} items across ${monthlyRecords.length} months · Avg: ${avg}/month`;
+      }
+    };
+  }
+
+  if (mode === 'media') {
+    const counts = Object.fromEntries(MEDIA_ORDER.map((k) => [k, 0]));
+    allItems.forEach((item) => {
+      counts[item.media] = (counts[item.media] || 0) + 1;
+    });
+    return {
+      title: 'Artworks by Media',
+      rows: MEDIA_ORDER.map((label) => ({
+        label,
+        fullLabel: label,
+        value: counts[label]
+      })),
+      summary: () => `${allItems.length} total items grouped by medium`
+    };
+  }
+
+  if (mode === 'year') {
+    const counts = Object.fromEntries(YEAR_BUCKETS.map((k) => [k, 0]));
+    let unbracketed = 0;
+    allItems.forEach((item) => {
+      if (item.yearBucket && counts[item.yearBucket] !== undefined) {
+        counts[item.yearBucket] += 1;
+      } else {
+        unbracketed += 1;
+      }
+    });
+    return {
+      title: 'Artworks by Year',
+      rows: YEAR_BUCKETS.map((label) => ({
+        label,
+        fullLabel: label,
+        value: counts[label]
+      })),
+      summary: () => {
+        const bracketed = allItems.length - unbracketed;
+        return `${bracketed} items in year brackets · ${unbracketed} without a year listed`;
+      }
+    };
+  }
+
+  const counts = Object.fromEntries(GENDER_ORDER.map((k) => [k, 0]));
+  allItems.forEach((item) => {
+    counts[item.gender] = (counts[item.gender] || 0) + 1;
+  });
+  return {
+    title: 'Artworks by Artist Gender',
+    rows: GENDER_ORDER.map((label) => ({
+      label,
+      fullLabel: label,
+      value: counts[label]
+    })),
+    summary: () => `${allItems.length} total items (based on credited creators/artists in the list)`
+  };
+}
+
+function renderGraph(mode) {
+  const dataset = buildDataset(mode);
+  titleEl.textContent = dataset.title;
+  chartEl.innerHTML = '';
+
+  const maxVal = Math.max(...dataset.rows.map((r) => r.value), 1);
+
+  dataset.rows.forEach((rowData) => {
+    const row = document.createElement('div');
+    row.className = 'chart-row';
+    const pct = (rowData.value / maxVal) * 100;
+
+    row.innerHTML = `
+      <span class="chart-label">${rowData.label}</span>
+      <div class="chart-track">
+        <div class="chart-fill" style="width: ${pct}%" title="${rowData.fullLabel}: ${rowData.value}"></div>
+      </div>
+      <span class="chart-value">${rowData.value}</span>
+    `;
+    chartEl.appendChild(row);
+  });
+
+  summaryEl.textContent = dataset.summary();
+}
+
+selectEl.addEventListener('change', (e) => renderGraph(e.target.value));
+renderGraph(selectEl.value);
+</script>
+
+<div class="exit"><a href="../index.html">< Back</a></div>
+
+
+</body>
+</html>
