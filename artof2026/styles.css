@@ -10,32 +10,51 @@ font-family: "GFS Didot";
 width: 80%;
 max-width: 600px;
 margin: auto;
+background-color: snow;
 padding-top: 10%;
+color: navy;
 }
 
 .heading {
+background-color: dodgerblue;
+border-radius: 50%;
+color: snow;
+border: none;
+padding: 100px;
 font-family: Georgia;
 font-size: 20px;
 letter-spacing: 2px;
 text-align: center;
 line-height: 95%;
-color: black;
+rotate: 5deg;
 }
 
 
 div {
-border: 1px dashed blue;
+border: 1px dashed navy;
 padding: 20px;
+background-color: whitesmoke;
 
 }
 
 
 div.month {
-width: 300px;
+width: 100px;
 border-radius: 50%;
+border: none;
+background-color: lavender;
 text-align: center;
+rotate: -20deg;
 }
 
+div.exit {
+width: 100px;
+border-radius: 50%;
+border: none;
+background-color: dodgerblue;
+text-align: center;
+rotate: 10deg;
+}
 
 .container {
 display: grid;
@@ -48,7 +67,7 @@ column-gap: 10px;
 
 a {
 text-decoration: none;
-color: black;
+color: navy;
 }
 
 a:hover {
