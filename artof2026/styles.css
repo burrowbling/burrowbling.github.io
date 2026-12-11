@@ -16,7 +16,7 @@ color: navy;
 }
 
 .heading {
-background-color: dodgerblue;
+background-color: cadetblue;
 border-radius: 50%;
 color: snow;
 border: none;
@@ -29,6 +29,46 @@ line-height: 95%;
 rotate: 5deg;
 }
 
+.analysis {
+background-color: olivedrab;
+border-radius: 50%;
+color: snow;
+border: none;
+padding: 50px 100px 50px 100px;
+font-family: Georgia;
+font-size: 20px;
+letter-spacing: 2px;
+text-align: center;
+line-height: 95%;
+rotate: -8deg;
+}
+
+.favorites {
+background-color: mediumslateblue;
+border-radius: 50%;
+color: snow;
+border: none;
+padding: 50px 100px 50px 100px;
+font-family: Georgia;
+font-size: 20px;
+letter-spacing: 2px;
+text-align: center;
+line-height: 95%;
+rotate: 10deg;
+}
+.favoritesbig {
+background-color: mediumslateblue;
+border-radius: 50%;
+color: snow;
+border: none;
+padding: 200px;
+font-family: Georgia;
+font-size: 24px;
+letter-spacing: 2px;
+text-align: center;
+line-height: 95%;
+rotate: 8deg;
+}
 
 div {
 border: 1px dashed navy;
